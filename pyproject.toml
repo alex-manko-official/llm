@@ -8,6 +8,9 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "datasets>=5.2.0",
+    "huggingface-hub>=2.6.0",
+    "pandas>=3.1.2",
     "torch>=2.15.0",
     "wonderwords>=3.0.1",
 ]
