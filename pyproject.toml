@@ -1,7 +1,8 @@
+
 [project]
 name = "llm"
 version = "0.1.0"
-description = "Add your description here"
+description = "LLM training project"
 readme = "README.md"
 authors = [
     { name = "Alex Manko", email = "alex.manko.official@gmail.com" }
@@ -11,11 +12,24 @@ dependencies = [
     "datasets>=5.2.0",
     "huggingface-hub>=2.6.0",
     "pandas>=3.1.2",
+    "torch==2.11.0+cu128",
+    "torchaudio==2.11.0+cu128",
+    "torchvision==0.26.0+cu128",
     "wonderwords>=3.0.1",
 ]
 
 [project.scripts]
 llm = "llm:main"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+torchaudio = { index = "pytorch-cu128" }
 
 [build-system]
 requires = ["uv_build>=0.13.7,<0.14.0"]
